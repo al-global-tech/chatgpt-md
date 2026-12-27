@@ -131,6 +131,7 @@ You: Select what to share ✓
 |----------|-----------|------|
 | **OpenAI** | Reliable, GPT-4 | Pay per use |
 | **Atlas Cloud** | OpenAI-compatible access to multiple text models | Pay per use |
+| **MartLLM** | One OpenAI-compatible key for many chat models | Prepaid, pay per use |
 | **Anthropic** | Claude, great for long docs | Pay per use |
 | **Gemini** | Google's models | Pay per use |
 | **OpenRouter** | Access to ALL models | Pay per use |
@@ -141,6 +142,7 @@ You: Select what to share ✓
 **Model prefix examples:**
 - OpenAI: `openai@gpt-4.1-mini` (unprefixed OpenAI model IDs also work)
 - Atlas Cloud: `atlascloud@deepseek-ai/deepseek-v4-pro`
+- MartLLM: `martllm@deepseek/deepseek-v4-pro`
 - Anthropic: `anthropic@claude-sonnet-4-20250514`
 - Gemini: `gemini@gemini-2.5-flash-lite`
 - OpenRouter: `openrouter@openai/gpt-4.1-mini`
@@ -149,6 +151,8 @@ You: Select what to share ✓
 OpenAI search-preview models such as `openai@gpt-4o-mini-search-preview` are supported through OpenAI's chat-completions endpoint.
 
 For Atlas Cloud, add a key from the [Atlas Cloud console](https://www.atlascloud.ai/) under Settings → ChatGPT MD → API Keys. Choose a model with **Select Model** or use `atlascloud@model-id` in the note. Adding the key or setting a URL alone does not select Atlas Cloud.
+
+For MartLLM, add a key from the [MartLLM dashboard](https://martllm.com/signup?ref=agent:chatgpt-md&next=/dashboard/keys) under Settings → ChatGPT MD → API Keys. Choose a model with **Select Model** or use `martllm@model-id` in the note. As with Atlas Cloud, adding the key or setting a URL alone does not select MartLLM.
 
 ---
 
@@ -210,7 +214,7 @@ A: `llama3.2` is great for general use. `deepseek-r1:7b` for reasoning. Try a fe
 
 **Q: Is my data private?**
 
-A: With cloud providers such as OpenAI, Atlas Cloud, or Anthropic, your messages go to that provider. With Ollama/LM Studio, everything stays on your computer. Your choice.
+A: With cloud providers such as OpenAI, Atlas Cloud, MartLLM, or Anthropic, your messages go to that provider. With Ollama/LM Studio, everything stays on your computer. Your choice.
 
 **Q: What's an "agent"?**
 

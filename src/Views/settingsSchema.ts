@@ -3,6 +3,7 @@ import { DEFAULT_DATE_FORMAT, ROLE_IDENTIFIER, ROLE_USER } from "src/Constants";
 import { getProviderDefinitions } from "src/Services/Providers/ProviderRegistry";
 import {
   DEFAULT_ATLASCLOUD_CONFIG,
+  DEFAULT_MARTLLM_CONFIG,
   DEFAULT_ANTHROPIC_CONFIG,
   DEFAULT_GEMINI_CONFIG,
   DEFAULT_LMSTUDIO_CONFIG,
@@ -61,6 +62,15 @@ const SETTINGS_SCHEMA: SettingDefinition[] = [
     type: "credential",
     secretIdSetting: "atlascloudApiKeySecretId",
     placeholder: "your Atlas Cloud API key",
+    group: "API Keys",
+  },
+  {
+    id: "martllmApiKey",
+    name: "MartLLM API Key",
+    description: "API key for MartLLM's OpenAI-compatible API",
+    type: "credential",
+    secretIdSetting: "martllmApiKeySecretId",
+    placeholder: "your MartLLM API key",
     group: "API Keys",
   },
   {
@@ -239,6 +249,47 @@ const SETTINGS_SCHEMA: SettingDefinition[] = [
     ["atlascloudDefaultTopP", "Top P", "1"],
     ["atlascloudDefaultPresencePenalty", "Presence Penalty", "0"],
     ["atlascloudDefaultFrequencyPenalty", "Frequency Penalty", "0"],
+  ]),
+
+  // MartLLM Defaults
+  {
+    id: "martllmUrl",
+    name: "API URL",
+    description: `URL for MartLLM's OpenAI-compatible API\nDefault URL: ${DEFAULT_MARTLLM_CONFIG.url}`,
+    type: "text",
+    placeholder: DEFAULT_MARTLLM_CONFIG.url,
+    group: "MartLLM",
+  },
+  {
+    id: "martllmDefaultModel",
+    name: "Default Model",
+    description: "Default model for MartLLM chats. Include the martllm@ prefix.",
+    type: "text",
+    placeholder: DEFAULT_MARTLLM_CONFIG.model,
+    group: "MartLLM",
+  },
+  {
+    id: "martllmDefaultTemperature",
+    valueType: "number",
+    name: "Default Temperature",
+    description: "Default temperature for MartLLM chats (0.0 to 2.0)",
+    type: "text",
+    placeholder: "0.7",
+    group: "MartLLM",
+  },
+  {
+    id: "martllmDefaultMaxTokens",
+    valueType: "number",
+    name: "Default Max Tokens",
+    description: "Default max tokens for MartLLM chats",
+    type: "text",
+    placeholder: "400",
+    group: "MartLLM",
+  },
+  ...numericProviderSettings("MartLLM", [
+    ["martllmDefaultTopP", "Top P", "1"],
+    ["martllmDefaultPresencePenalty", "Presence Penalty", "0"],
+    ["martllmDefaultFrequencyPenalty", "Frequency Penalty", "0"],
   ]),
 
   // Anthropic Defaults

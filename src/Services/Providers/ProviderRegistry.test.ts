@@ -58,6 +58,14 @@ describe("ProviderRegistry", () => {
     expect(getProviderFactory("atlascloud")).toBeDefined();
   });
 
+  it("routes MartLLM through its OpenAI-compatible factory and URL", () => {
+    const provider = getProviderDefinition("martllm");
+
+    expect(provider.createAdapter().type).toBe("martllm");
+    expect(getProviderUrl(DEFAULT_SETTINGS, provider)).toBe("https://api.martllm.com");
+    expect(getProviderFactory("martllm")).toBeDefined();
+  });
+
   it("creates an adapter for every provider", () => {
     const adapters = createProviderAdapters();
 

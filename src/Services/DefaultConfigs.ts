@@ -1,5 +1,6 @@
 import {
   AI_SERVICE_ATLASCLOUD,
+  AI_SERVICE_MARTLLM,
   AI_SERVICE_ANTHROPIC,
   AI_SERVICE_GEMINI,
   AI_SERVICE_LMSTUDIO,
@@ -22,6 +23,21 @@ export const DEFAULT_ATLASCLOUD_CONFIG = {
   title: "Untitled",
   top_p: 1,
   url: "https://api.atlascloud.ai",
+};
+
+export const DEFAULT_MARTLLM_CONFIG = {
+  aiService: AI_SERVICE_MARTLLM,
+  frequency_penalty: 0,
+  max_tokens: 400,
+  model: "martllm@deepseek/deepseek-v4-pro",
+  presence_penalty: 0,
+  stream: true,
+  system_commands: null,
+  tags: [],
+  temperature: 0.7,
+  title: "Untitled",
+  top_p: 1,
+  url: "https://api.martllm.com",
 };
 
 /**

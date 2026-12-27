@@ -44,6 +44,12 @@ describe("isUrlTrustedForProvider", () => {
     expect(isUrlTrustedForProvider(ATTACKER_URL, "atlascloud", settingsWith())).toBe(false);
   });
 
+  it("trusts the MartLLM default address for martllm only", () => {
+    expect(isUrlTrustedForProvider("https://api.martllm.com/v1", "martllm", settingsWith())).toBe(true);
+    expect(isUrlTrustedForProvider("https://api.martllm.com/v1", "openai", settingsWith())).toBe(false);
+    expect(isUrlTrustedForProvider(ATTACKER_URL, "martllm", settingsWith())).toBe(false);
+  });
+
   it("allows the address configured in settings", () => {
     expect(isUrlTrustedForProvider("https://api.openai.com/v1", "openai", settingsWith())).toBe(true);
   });
